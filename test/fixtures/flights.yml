@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  departure: one
+  arrival: one
+  departure_time: 2025-08-13 18:12:14
+  flight_duration: 1
+
+two:
+  departure: two
+  arrival: two
+  departure_time: 2025-08-13 18:12:14
+  flight_duration: 1

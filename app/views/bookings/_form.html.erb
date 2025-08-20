@@ -1,0 +1,25 @@
+<%= form_with url: flight_bookings_path(booking.flight), method: :post, model: booking do |form| %>
+
+  <div>
+    <%= render "shared/flight_partial", flight: booking.flight, form: form %>
+
+
+    <div style="display: flex">
+      <%= form.fields_for :passengers do |passenger_form| %>
+        <div>
+          <h3>Passenger </h3>
+          <div>
+            <%= passenger_form.label :email %>
+            <%= passenger_form.text_field :email, required: true %>
+          </div>
+          <div>
+            <%= passenger_form.label :name %>
+            <%= passenger_form.text_field :name, required: true %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <br />
+    <%= form.submit %>
+  </div>
+<% end %>

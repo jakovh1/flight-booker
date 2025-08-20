@@ -1,0 +1,49 @@
+<%= turbo_stream.replace "flight-form" do %>
+  <div id="flight-form">
+    <%= form_with url: root_path, method: :get, data: { turbo_stream: true }, model: flight do |f| %>
+      <div>
+        <%= f.label :departure_airport %>
+        <%= f.select(:departure_airport_id, departure_airports, { include_blank: "Choose a airport" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } }) %>
+      </div>
+
+      <div>
+        <%= f.label :arrival_airport %>
+        <%= f.select(:arrival_airport_id, arrival_airports, { include_blank: "Choose an airport" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } }) %>
+      </div>
+
+      <div>
+        <%= f.label :passengers %>
+        <%= f.select :passengers, options_for_select([[1, 1], [2, 2], [3, 3], [4, 4]], num_tickets), {}, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } } %>
+      </div>
+
+      <div>
+        <%= f.label :departure_time %>
+        <%= f.select :departure_time, options_for_select(departure_times, flight.departure_time), { include_blank: "Choose a time" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } } %>
+      </div>
+    <% end %>
+<% end %>
+
+<%= turbo_stream.replace "search-result" do %>
+  <div id="search-result">
+
+    <%= form_with url: choose_flight_path, method: :get do |form| %>
+
+      <% search_result.each do |flight| %>
+        <div style="display: flex">
+          <%= radio_button_tag :flight_id, flight.id, true, id: "flight_id_#{flight.id}" %>
+          <label for="flight_id_<%= flight.id %>" style="border: solid black 1px; display: flex; justify-content: space-between">
+            <span>Departure Airport: <%= "#{flight.departure_airport.name} (#{flight.departure_airport.code})" %></span>&nbsp;|&nbsp; 
+            <span>Arrival Airport: <%= "#{flight.arrival_airport.name} (#{flight.arrival_airport.code})" %></span>&nbsp;|&nbsp; 
+            <span>Flight duration: <%= flight.flight_duration %> min.</span>&nbsp;|&nbsp; 
+            <span>Departure datetime: <%= flight.departure_time %></span>
+          </label>
+        </div>
+        <br />
+      <% end %>
+      <%= form.hidden_field :passengers, value: num_tickets %>
+      <%= form.submit "Book a flight" %>
+
+    <% end %>
+
+  </div>
+<% end %>

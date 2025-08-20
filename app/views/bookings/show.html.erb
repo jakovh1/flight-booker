@@ -1,0 +1,23 @@
+<p style="color: green"><%= notice %></p>
+<h1>Booking</h1>
+<%= form_with url: edit_flight_booking_path(@booking.flight, @booking), model: @booking do |form| %>
+
+  <%= render "shared/flight_partial", flight: @booking.flight, form: form %>
+
+  <h3>Booking ID: <%= @booking.id %></h3>
+  <h3>Passengers</h3> 
+  <div style="display: flex; justify-content: start">
+    <% @booking.passengers.each do |passenger| %>   
+        <div>
+          <div>
+            <label for="email">Email: </label>
+            <input type="email" name="email" id="email" value="<%= passenger.email %>", disabled>
+          </div>
+          <div>
+            <label for="name">Name: </label>
+            <input type="name" name="name" id="name" value="<%= passenger.name %>", disabled>
+          </div>
+        </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,20 @@
+<div>
+  <%= form.label :departure_airport %>
+  <%= form.text_field :departure_airport, value: "#{flight.departure_airport.name} (#{flight.departure_airport.code})", disabled: true, size: "#{flight.departure_airport.name.length + flight.departure_airport.code.length}" %>
+</div>
+<div>
+  <%= form.label :arrival_airport %>
+  <%= form.text_field :arrival_airport, value: "#{flight.arrival_airport.name} (#{flight.arrival_airport.code})", disabled: true, size: "#{flight.arrival_airport.name.length + flight.arrival_airport.code.length}" %>
+</div>
+<div>
+  <%= form.label :flight_date %>
+  <%= form.text_field :flight_date, value: flight.departure_time.strftime("%Y-%m-%d"), disabled: true %>
+</div>
+<div>
+  <%= form.label :flight_time %>
+  <%= form.text_field :flight_time, value: flight.departure_time.strftime("%H:%M"), disabled: true %>
+</div>
+<div>
+  <%= form.label :flight_duration %>
+  <%= form.text_field :flight_duration, value: "%02d:%02d" % [flight.flight_duration / 60, flight.flight_duration % 60], disabled: true %>
+</div>

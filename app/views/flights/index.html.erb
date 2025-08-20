@@ -1,0 +1,28 @@
+<h1>Search Flight</h1>
+<div id="flight-form">
+  <%= form_with url: root_path, html: { style: "display: flex; justify-content: space-between" }, method: :get, data: { turbo_stream: true }, model: @flight do |f| %>
+    <div>
+      <%= f.label :departure_airport %>
+      <%= f.select(:departure_airport_id, @departure_airport_options, { include_blank: "Choose an airport" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } }) %>
+    </div>
+
+    <div>
+      <%= f.label :arrival_airport %>
+      <%= f.select(:arrival_airport_id, @arrival_airport_options, { include_blank: "Choose an airport" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } }) %>
+    </div>
+
+    <div>
+      <%= f.label :passengers %>
+      <%= f.select(:passengers, [[1, 1], [2, 2], [3, 3], [4, 4]]) %>
+    </div>
+
+    <div>
+      <%= f.label :departure_time %>
+      <%= f.select(:departure_time, @departure_times, { include_blank: "Choose a time" }, { data: { controller: "dropdown", action: "change->dropdown#submitOnChange" } }) %>
+    </div>
+  <% end %>
+</div>
+<br/>
+<div id="search-result">
+  
+</div>
