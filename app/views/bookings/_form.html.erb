@@ -1,13 +1,14 @@
 <%= form_with url: flight_bookings_path(booking.flight), method: :post, model: booking do |form| %>
 
-  <div>
+  <div data-controller="passenger-form">
     <%= render "shared/flight_partial", flight: booking.flight, form: form %>
 
 
-    <div style="display: flex">
+    <div style="display: flex" data-passenger-form-target="passengerContainer">
+      <% index = 0 %>
       <%= form.fields_for :passengers do |passenger_form| %>
-        <div>
-          <h3>Passenger </h3>
+        <div data-passenger-index=<%= index %> style="text-align: center">
+          <h3>Passenger <%= index + 1 %></h3>
           <div>
             <%= passenger_form.label :email %>
             <%= passenger_form.text_field :email, required: true %>
@@ -16,9 +17,14 @@
             <%= passenger_form.label :name %>
             <%= passenger_form.text_field :name, required: true %>
           </div>
+          <%= button_tag 'Remove this Passenger', type: 'button', data: { action: 'click->passenger-form#removePassenger' } %>
         </div>
+        <% index += 1 %>
       <% end %>
     </div>
+    <br />
+    <br />
+    <%= button_tag 'Add New Passenger', type: 'button', data: { action: 'click->passenger-form#appendPassenger' } %>
     <br />
     <%= form.submit %>
   </div>

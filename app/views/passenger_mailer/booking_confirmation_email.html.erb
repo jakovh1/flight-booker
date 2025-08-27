@@ -1,0 +1,4 @@
+<h1>Hi <%= @passenger.name %>, see you on to flight!</h1>
+<p>You have successfully booked the flight to <%= @flight.arrival_airport.name %>.</p>
+<p>Click <%= link_to 'here', @url, target: '_blank' %> to see the details of the booking.</p>
+<p>Have a great day!</p>

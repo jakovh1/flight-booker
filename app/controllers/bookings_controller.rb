@@ -26,12 +26,16 @@ class BookingsController < ApplicationController
 
   # POST /bookings or /bookings.json
   def create
-    @flight = Flight.find(booking_params[:flight_id])
+    @flight = Flight.includes(:departure_airport, :arrival_airport).find(booking_params[:flight_id])
     @booking = @flight.bookings.build(booking_params.except(:flight_id))
 
     if @booking.save
       flash[:notice] = "You have just booked a flight."
-      redirect_to flight_booking_path(@flight, @booking), notice: "You have just booked a flight."
+      url = "localhost:3000" + flight_booking_path(@flight, @booking)
+      @booking.passengers.each do |passenger|
+        PassengerMailer.booking_confirmation_email(@flight, passenger, url).deliver_later
+      end
+      redirect_to flight_booking_path(@flight, @booking), notice: "You have just booked a flight. The booking confirmation has been sent to your e-mail address."
     else
       render :new, status: :unprocessable_state
     end
